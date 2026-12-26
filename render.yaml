@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: NODE_ENV
+        value: production
+      - key: SIM_AUTO_START
+        value: "true"
+      - key: SIM_INTERVAL_MS
+        value: "2500"
+      - key: JWT_SECRET
+        generateValue: true
